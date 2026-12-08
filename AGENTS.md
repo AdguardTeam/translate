@@ -70,9 +70,11 @@ has zero runtime dependencies — it is fully self-contained.
 ├── .eslintrc.js              # ESLint configuration
 ├── .github/
 │   └── workflows/
+│       ├── ci.yml                # CI build and test on PRs
+│       ├── cleanup-merged-branch.yml # Delete merged PR head branches (keep-list)
+│       ├── mirror.yml            # Mirror to the public repo on push to master
 │       ├── prepare-release.yml   # Release PR creation (create-release-pr)
-│       ├── publish-release.yml   # Auto-tag + release pipeline (tag, build, publish)
-│       └── build.yml             # CI build and test on PRs
+│       └── publish-release.yml   # Auto-tag + release pipeline (tag, build, publish)
 ├── Dockerfile                # Multi-stage CI build pipeline
 ├── README.md                 # Library documentation and usage examples
 ├── CHANGELOG.md              # Release history
