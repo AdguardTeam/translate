@@ -35,29 +35,30 @@
 | Tool | Minimum Version | How to Check |
 |---|---|---|
 | **Node.js** | >=22.23.5 | `node --version` |
-| **pnpm** | 10.x (>=10.33.4 <11) | `pnpm --version` |
+| **pnpm** | 12.x (>=12.26.0 <13) | `pnpm --version` |
 <!-- markdownlint-enable MD013 -->
 
 <!-- markdownlint-disable MD013 -->
 This project uses **pnpm** as its package manager. Make sure you are running
-pnpm 10.x (>=10.33.4 <11):
+pnpm 12.x (>=12.26.0 <13):
 <!-- markdownlint-enable MD013 -->
 
 ```bash
 pnpm --version
-# Expected output: 10.x.x
+# Expected output: 12.x.x
 ```
 
 If you need to install pnpm (e.g. via Corepack):
 
 ```bash
 corepack enable
+corepack prepare pnpm@12.26.0 --activate
 ```
 
 or with npm:
 
 ```bash
-npm install -g pnpm@10
+npm install -g pnpm@12.26.0
 ```
 
 ### Recommended Tools
@@ -273,7 +274,8 @@ CI/CD").
 
 ### Running the Full CI Pipeline Locally
 
-The `Dockerfile` defines a multi-stage BuildKit pipeline. To run it locally:
+The `Dockerfile` uses the `adguard/node-ssh:22.23--1` base image and
+defines a multi-stage BuildKit pipeline. To run it locally:
 
 ```bash
 DOCKER_BUILDKIT=1 docker build --target test-output --output out .
@@ -324,6 +326,8 @@ the `build-output` target locally, stamp the version first (e.g.
 │   ├── index.esm.js          # ESM bundle
 │   └── types/                # TypeScript declarations
 ├── package.json
+├── pnpm-workspace.yaml       # pnpm settings (release age)
+├── pnpm-lock.yaml            # Locked dependency versions
 ├── tsconfig.json             # TypeScript configuration (target: ES5, strict: true)
 ├── rollup.config.js          # Rollup build configuration
 ├── babel.config.js           # Babel configuration (preset-env + preset-typescript)

@@ -31,7 +31,8 @@ has zero runtime dependencies — it is fully self-contained.
 |---|---|
 | **Language / Version** | TypeScript ~4.1 (strict mode, ES5 target) |
 | **Runtime** | Node.js ≥22.23.5 (CI: 22.23.5); browser consumers |
-| **Package Manager** | pnpm 10.x (>=10.33.4 <11) |
+| **CI image** | `adguard/node-ssh:22.23--1` |
+| **Package Manager** | pnpm 12.x (>=12.26.0 <13) |
 | **Build** | Rollup 2.x + Babel 7.x → CJS + ESM + type declarations |
 | **Test** | Jest 29.x (`testEnvironment: "node"`, coverage enabled) |
 | **Linter** | ESLint 7.x (`@typescript-eslint` plugin) |
@@ -63,6 +64,8 @@ has zero runtime dependencies — it is fully self-contained.
 ├── tests/                    # Jest test files mirroring src/ (*.test.ts)
 ├── dist/                     # Build output (CJS + ESM + type declarations)
 ├── package.json              # Package manifest and scripts
+├── pnpm-workspace.yaml       # pnpm settings (release age)
+├── pnpm-lock.yaml            # Locked dependency versions
 ├── tsconfig.json             # TypeScript configuration
 ├── rollup.config.js          # Rollup build configuration
 ├── babel.config.js           # Babel transpilation configuration
